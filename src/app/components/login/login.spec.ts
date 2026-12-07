@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { LoginComponent } from './login';
 import {provideRouter, Router} from '@angular/router';
 import {HttpTestingController,  provideHttpClientTesting} from '@angular/common/http/testing';
-import {environment} from '../../../environments/environment.development';
+import {environment} from '../../../environments/environment.prod';
 import {LoginResponse} from '@shared/models/login.types';
 import {UserRole, User} from '@shared/models/user.types';
 import {Identity} from '@shared/models/identity.types';

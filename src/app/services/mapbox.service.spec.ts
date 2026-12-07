@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 
 import { MapboxService } from './mapbox.service';
 import {HttpTestingController, provideHttpClientTesting} from '@angular/common/http/testing';
-import {environment} from '../../environments/environment.development';
+import {environment} from '../../environments/environment.prod';
 
 describe('MapboxService', () => {
   let service: MapboxService;

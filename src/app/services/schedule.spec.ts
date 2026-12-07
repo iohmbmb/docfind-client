@@ -3,7 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import { ScheduleService } from './schedule';
 import {HttpTestingController, provideHttpClientTesting} from '@angular/common/http/testing';
 import {UnavailabilityPeriod} from '@shared/models/unavailability-period.types';
-import {environment} from '../../environments/environment.development';
+import {environment} from '../../environments/environment.prod';
 import {DayOfWeek, DoctorWorkHours} from '@shared/models/doctor-work.hours';
 
 describe('Schedule', () => {

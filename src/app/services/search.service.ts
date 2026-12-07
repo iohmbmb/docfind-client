@@ -3,7 +3,7 @@ import {HttpClient} from '@angular/common/http';
 import {PracticeSpecialty} from '@shared/models/practice-specialty';
 import {catchError, Observable, Subject, throwError} from 'rxjs';
 import {Doctor} from '@shared/models/doctor.types';
-import {environment} from '../../environments/environment.development';
+import {environment} from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root',

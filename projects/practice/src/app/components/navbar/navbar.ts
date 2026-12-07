@@ -1,5 +1,5 @@
 import {AuthService} from '@shared/services/auth.service';
-import {environment} from '../../../../../../src/environments/environment.development';
+import {environment} from '../../../../../../src/environments/environment.prod';
 import {Component, inject, computed, signal} from '@angular/core';
 import {NavigationEnd, Router, RouterLink} from '@angular/router';
 import {takeUntilDestroyed} from '@angular/core/rxjs-interop';

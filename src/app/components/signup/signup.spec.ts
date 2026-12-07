@@ -3,7 +3,7 @@ import { SignupComponent } from './signup';
 import {provideRouter, Router} from '@angular/router';
 import { UserRole } from "@shared/models/user.types";
 import {HttpTestingController, provideHttpClientTesting} from "@angular/common/http/testing";
-import { environment } from "src/environments/environment.development";
+import { environment } from "src/environments/environment.prod";
 
 describe('SignupComponent', () => {
   let component: SignupComponent;

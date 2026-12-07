@@ -1,6 +1,6 @@
 import {Injectable, signal} from '@angular/core';
 import {HttpClient} from '@angular/common/http';
-import {environment} from '../../environments/environment.development';
+import {environment} from '../../environments/environment.prod';
 import {Observable, tap} from 'rxjs';
 import {Identity} from '../models/identity.types';
 import {LoginRequest, LoginResponse} from '../models/login.types';
