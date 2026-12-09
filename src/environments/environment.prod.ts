@@ -1,7 +1,7 @@
 export const environment = {
   production: true,
   // web server address domain framework
-  apiUrl: 'http://docfind.runasp.net/api',
+  apiUrl: 'https://docfind.runasp.net/api',
   patientPortalUrl: 'https://docfind-client.netlify.app',
   practicePortalUrl: 'https://docfind-practice.netlify.app',
   mapBoxAPI: 'https://api.mapbox.com/search/geocode/v6/forward?q=',
