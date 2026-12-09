@@ -5,6 +5,7 @@ import {provideRouter} from '@angular/router';
 import {BookingStateService} from '@shared/services/booking-state-service';
 import {AppointmentService} from '@shared/services/appointment.service';
 import {UserService} from '@shared/services/user.service';
+import { AppointmentStatus } from '@shared/models/appointment.types';
 
 describe('DashboardComponent', () => {
   let component: DashboardComponent;
@@ -59,12 +60,14 @@ describe('DashboardComponent', () => {
       {
         schedule: new Date("December 17, 1995 03:24:00"),
         doctor_name: 'Jean',
-        doctor_address: '123 Main St'
+        doctor_address: '123 Main St',
+        status: AppointmentStatus.Pending
       },
       {
         schedule: new Date("May 05, 1996 12:24:00"),
         doctor_name: 'Marie',
-        doctor_address: '123 Main St'
+        doctor_address: '123 Main St',
+        status: AppointmentStatus.Confirmed
       }
     ])
     fixture.detectChanges();
@@ -86,12 +89,14 @@ describe('DashboardComponent', () => {
       {
         schedule: new Date("December 17, 2026 10:00:00"),
         doctor_name: 'Frederik',
-        doctor_address: '123 Main St'
+        doctor_address: '123 Main St',
+        status: AppointmentStatus.Confirmed
       },
       {
         schedule: new Date("May 05, 2027 11:00:00"),
         doctor_name: 'George',
-        doctor_address: '123 Main St'
+        doctor_address: '123 Main St',
+        status: AppointmentStatus.Confirmed
       }
     ])
     fixture.detectChanges();

@@ -63,7 +63,8 @@ describe('AuthService', () => {
       hourlyRate: 20,
       specialty: PracticeSpecialty.Cardiology,
       longitude: 1.23,
-      latitude: 0.34
+      latitude: 0.34,
+      isMock: false
     };
 
     service.registerDoctor(registerReq).subscribe(res => {

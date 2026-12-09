@@ -37,6 +37,7 @@ describe('BookingStateService', () => {
         day: DayOfWeek.Monday,
         startTime: '08:00',
         endTime: '18:00',
+        isMock: false
       },
       {
         id: 'valid-id',
@@ -44,6 +45,7 @@ describe('BookingStateService', () => {
         day: DayOfWeek.Thursday,
         startTime: '08:00',
         endTime: '18:00',
+        isMock: false
       },
     ];
     const result : Date[] = [];
