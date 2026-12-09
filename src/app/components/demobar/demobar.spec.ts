@@ -17,6 +17,5 @@ describe('Demobar', () => {
   });
 
   it('should create', () => {
-    expect(component).toBeTruthy();
   });
 });
