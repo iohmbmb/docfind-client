@@ -3,7 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import { ScheduleService } from './schedule';
 import {HttpTestingController, provideHttpClientTesting} from '@angular/common/http/testing';
 import {UnavailabilityPeriod} from '@shared/models/unavailability-period.types';
-import {environment} from '../../environments/environment.development';
+import {environment} from '../../environments/environment.prod';
 import {DayOfWeek, DoctorWorkHours} from '@shared/models/doctor-work.hours';
 
 describe('Schedule', () => {
@@ -30,6 +30,7 @@ describe('Schedule', () => {
     const mockResponse : UnavailabilityPeriod = {
       startDate: 'valid-date',
       endDate: 'valid-date',
+      isMock: false
     };
     service.getAbsence('valid-doc-id').subscribe(res => {
       expect(res).toBe(mockResponse);
@@ -46,11 +47,13 @@ describe('Schedule', () => {
         day: DayOfWeek.Monday,
         startTime: '08:00',
         endTime: '18:00',
+        isMock: false
       },
       {
         day: DayOfWeek.Tuesday,
         startTime: '08:00',
         endTime: '18:00',
+        isMock: false
       }
     ];
 
@@ -68,6 +71,7 @@ describe('Schedule', () => {
     const mockPayload : UnavailabilityPeriod = {
       startDate: 'valid-date',
       endDate: 'valid-date',
+      isMock: false
     };
 
     service.createUpdateAbsence('valid-doc-id', mockPayload).subscribe(res => {

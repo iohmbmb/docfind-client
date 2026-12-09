@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import {HttpClient} from '@angular/common/http';
 import {Observable} from 'rxjs';
 import {UnavailabilityPeriod} from '@shared/models/unavailability-period.types';
-import {environment} from '../../environments/environment.development';
+import {environment} from '../../environments/environment.prod';
 import {DoctorWorkHours} from '@shared/models/doctor-work.hours';
 
 @Injectable({

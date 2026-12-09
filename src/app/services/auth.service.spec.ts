@@ -3,7 +3,7 @@ import { AuthService } from './auth.service';
 import {HttpTestingController, provideHttpClientTesting} from '@angular/common/http/testing';
 import {DoctorRegisterRequest, UserRegisterRequest} from '@shared/models/register.types';
 import {User, UserRole} from '@shared/models/user.types';
-import {environment} from '../../environments/environment.development';
+import {environment} from '../../environments/environment.prod';
 import {PracticeSpecialty} from '@shared/models/practice-specialty';
 import {Identity} from '@shared/models/identity.types';
 import {LoginRequest, LoginResponse} from '@shared/models/login.types';
@@ -63,7 +63,8 @@ describe('AuthService', () => {
       hourlyRate: 20,
       specialty: PracticeSpecialty.Cardiology,
       longitude: 1.23,
-      latitude: 0.34
+      latitude: 0.34,
+      isMock: false
     };
 
     service.registerDoctor(registerReq).subscribe(res => {

@@ -6,6 +6,8 @@ import {ForWhen} from './forwhen/for-when.component';
 import {BookingWizardService} from '@shared/services/booking-wizard-service';
 import {BookingStateService} from '@shared/services/booking-state-service';
 import {BookingSummary} from './booking-summary/booking-summary';
+import {Utils} from '@shared/services/utils';
+import { Demobar } from '../demobar/demobar';
 
 declare var feather: any
 
@@ -26,6 +28,7 @@ const STEPS_CONFIG: WizardStep[] = [
 @Component({
   selector: 'app-booking-form',
   imports: [
+    Demobar,
     ForWho,
     ForNew,
     ForWhat,
@@ -37,6 +40,8 @@ const STEPS_CONFIG: WizardStep[] = [
 })
 export class BookingFormComponent {
 
+  constructor(public utils: Utils) {}
+
   public bookingStateService = inject(BookingStateService);
   public bookingWizardService = inject(BookingWizardService);
 
@@ -46,6 +51,7 @@ export class BookingFormComponent {
 
   ngOnInit() {
     this.appointment.patientId = this.bookingStateService.patientId();
+    this.appointment.doctorId = this.bookingStateService.getDoctorModel().id!;
     this.appointment.location = this.doctor.practiceAddress+', '
       + this.doctor.practiceSuburb+', '
       + this.doctor.practiceState+', '
@@ -56,8 +62,5 @@ export class BookingFormComponent {
     feather.replace();
   }
 
-  formatSpecialty(value: string): string {
-    return value.replace(/([A-Z])/g, ' $1').trim();
-  }
   protected readonly STEPS_CONFIG = STEPS_CONFIG;
 }

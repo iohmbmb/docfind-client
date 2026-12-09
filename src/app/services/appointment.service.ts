@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { environment } from '../../environments/environment.development';
+import { environment } from '../../environments/environment.prod';
 import {Appointments} from '../models/appointment.types';
 import { Observable } from 'rxjs';
 import {MedicalRecord} from '../models/record.types';
@@ -18,5 +18,13 @@ export class AppointmentService {
 
   createAppointment(appointment: Appointments): Observable<any> {
     return this.http.post(`${environment.apiUrl}/create/appointment`, appointment);
+  }
+
+  updateAppointment(id: string, appointment: Appointments): Observable<any> {
+    return this.http.put(`${environment.apiUrl}/update/appointment/${id}`, appointment);
+  }
+
+  deleteAppointment(id: string): Observable<any> {
+    return this.http.delete(`${environment.apiUrl}/delete/appointment/${id}`);
   }
 }

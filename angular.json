@@ -48,7 +48,7 @@
               "sourceMap": true,
               "fileReplacements": [
                 {
-                  "replace": "src/environments/environment.ts",
+                  "replace": "src/environments/environment.prod.ts",
                   "with": "src/environments/environment.development.ts"
                 }
               ]
@@ -99,7 +99,10 @@
                 "input": "projects/practice/public"
               }
             ],
-            "styles": ["projects/practice/src/styles.css"]
+            "styles": [
+              "projects/practice/src/material-theme.scss",
+              "projects/practice/src/styles.css"
+            ]
           },
           "configurations": {
             "production": {

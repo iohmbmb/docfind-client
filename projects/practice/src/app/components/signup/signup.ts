@@ -12,6 +12,8 @@ import {AuthService} from '@shared/services/auth.service';
 import {MatAutocomplete, MatAutocompleteTrigger, MatOption} from '@angular/material/autocomplete';
 import {MapboxService} from '@shared/services/mapbox.service';
 import {MatInput} from '@angular/material/input';
+import {Utils} from '@shared/services/utils';
+import { Demobar } from '../demobar/demobar';
 
 @Component({
   selector: 'app-signup',
@@ -22,7 +24,8 @@ import {MatInput} from '@angular/material/input';
     MatAutocompleteTrigger,
     MatAutocomplete,
     MatOption,
-    MatInput
+    MatInput,
+    Demobar
   ],
   templateUrl: './signup.html',
   styleUrl: './signup.css',
@@ -31,6 +34,7 @@ import {MatInput} from '@angular/material/input';
   }
 })
 export class SignupComponent {
+  constructor(public utils: Utils){}
   private authService = inject(AuthService);
   private mapboxService = inject(MapboxService);
   private router = inject(Router);
@@ -75,8 +79,8 @@ export class SignupComponent {
     status: Availability.Available,
     preference: LocationPreference.Hybrid,
     longitude: 0.0,
-    latitude: 0.0
-
+    latitude: 0.0,
+    isMock: false
   });
 
   public signupForm = form(this.signupModel, (schemaPath) => {
@@ -136,9 +140,5 @@ export class SignupComponent {
         this.isLoading.set(false);
       }
     });
-  }
-
-  formatSpecialty(value: string): string {
-    return value.replace(/([A-Z])/g, ' $1').trim();
   }
 }
