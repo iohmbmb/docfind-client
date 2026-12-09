@@ -20,6 +20,7 @@ import {UserRole} from '@shared/models/user.types';
 import {form, FormField, submit} from '@angular/forms/signals';
 import {DoctorProfileForm} from '@shared/models/doctor-profile-form';
 import {firstValueFrom} from 'rxjs';
+import {Utils} from '@shared/services/utils';
 
 declare var feather : any;
 
@@ -38,6 +39,7 @@ declare var feather : any;
 })
 
 export class PreferencesGeneral implements  AfterViewInit {
+  constructor(public utils: Utils) {}
   authService = inject(AuthService)
   userService = inject(UserService)
   scheduleService = inject(ScheduleService)
@@ -51,7 +53,7 @@ export class PreferencesGeneral implements  AfterViewInit {
 
   readonly days = Object.values(DayOfWeek)
 
-  doctor_id : string = '';
+  doctor_id : string | null = '';
   error_message = signal<string>('')
 
   public doctorProfileModel = signal<DoctorProfileForm>({
@@ -76,7 +78,8 @@ export class PreferencesGeneral implements  AfterViewInit {
     workDays: [{
       day: DayOfWeek.Monday,
       startTime: '09:00',
-      endTime: '5:00'
+      endTime: '5:00',
+      isMock: false
     }],
   });
 
@@ -89,7 +92,7 @@ export class PreferencesGeneral implements  AfterViewInit {
       this.doctor_id = doctorId.id;
 
       const doctor = await firstValueFrom(
-        this.userService.getDoctor(doctorId.id)
+        this.userService.getDoctor(doctorId.id!)
       );
 
       this.doctorProfileModel.update(model => ({
@@ -110,7 +113,7 @@ export class PreferencesGeneral implements  AfterViewInit {
       }));
 
       const workHours = await firstValueFrom(
-        this.scheduleService.getWorkHours(this.doctor_id)
+        this.scheduleService.getWorkHours(this.doctor_id!)
       );
 
       this.doctorProfileModel.update(model => ({
@@ -120,7 +123,7 @@ export class PreferencesGeneral implements  AfterViewInit {
 
       if (doctor.status === Availability.Away) {
         const period = await firstValueFrom(
-          this.scheduleService.getAbsence(this.doctor_id)
+          this.scheduleService.getAbsence(this.doctor_id!)
         );
 
         if (period.startDate && period.endDate) {
@@ -167,16 +170,17 @@ export class PreferencesGeneral implements  AfterViewInit {
 
       try {
         await Promise.all([
-          firstValueFrom(this.userService.updateDoctor(this.doctor_id, updatedDoc)),
-          firstValueFrom(this.scheduleService.createUpdateWorkHours(this.doctor_id, workHours)),
+          firstValueFrom(this.userService.updateDoctor(this.doctor_id!, updatedDoc)),
+          firstValueFrom(this.scheduleService.createUpdateWorkHours(this.doctor_id!, workHours)),
         ])
 
         if(model.status === Availability.Away){
           const absencePeriod:UnavailabilityPeriod = {
             startDate: formatDate(startDate, 'yyyy-MM-dd', 'en-US'),
-            endDate: formatDate(endDate, 'yyyy-MM-dd', 'en-US')
+            endDate: formatDate(endDate, 'yyyy-MM-dd', 'en-US'),
+            isMock: false
           }
-          await firstValueFrom(this.scheduleService.createUpdateAbsence(this.doctor_id, absencePeriod))
+          await firstValueFrom(this.scheduleService.createUpdateAbsence(this.doctor_id!, absencePeriod))
         }
         this.snackBar.open('Changes saved', '', {duration: 2000});
       }
@@ -185,10 +189,6 @@ export class PreferencesGeneral implements  AfterViewInit {
         console.error('Error updating doctor profile:', err);
       }
     })
-  }
-
-  formatSpecialty(value: string): string {
-    return value.replace(/([A-Z])/g, ' $1').trim();
   }
 
   readonly isAway= computed(() =>
@@ -236,7 +236,8 @@ export class PreferencesGeneral implements  AfterViewInit {
         {
           day: nextDay as DayOfWeek,
           startTime: '09:00',
-          endTime: '17:00'
+          endTime: '17:00',
+          isMock: false
         }
       ]
     }));
@@ -256,6 +257,7 @@ export class PreferencesGeneral implements  AfterViewInit {
       day: hour?.day ?? DayOfWeek.Monday,
       startTime: hour?.startTime ?? '09:00',
       endTime: hour?.endTime ?? '17:00',
+      isMock: false
     };
   }
 
@@ -274,6 +276,7 @@ export class PreferencesGeneral implements  AfterViewInit {
       preference: model.preference,
       status: model.status,
       specialty: model.specialty,
+      isMock: false
     }
   }
 
@@ -282,6 +285,7 @@ export class PreferencesGeneral implements  AfterViewInit {
       day: wh.day,
       startTime: wh.startTime,
       endTime: wh.endTime,
+      isMock: false
     }));
   }
 }

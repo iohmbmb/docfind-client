@@ -1,10 +1,12 @@
 import {Component, inject, signal} from '@angular/core';
-import {Router, RouterLink} from '@angular/router';
+import {ActivatedRoute, Router, RouterLink} from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import {AuthService} from '../../services/auth.service';
 import {LoginRequest} from '../../models/login.types';
 import {CommonModule} from '@angular/common';
-import {firstValueFrom} from 'rxjs';
+import {catchError, firstValueFrom, identity, of, tap} from 'rxjs';
+import {Identity} from '@shared/models/identity.types';
+import { Demobar } from '../demobar/demobar';
 
 @Component({
   selector: 'login-component',
@@ -12,7 +14,8 @@ import {firstValueFrom} from 'rxjs';
   imports: [
     RouterLink,
     FormsModule,
-    CommonModule
+    CommonModule,
+    Demobar
   ],
   templateUrl: './login.html',
   styleUrl: './login.css',
@@ -20,6 +23,8 @@ import {firstValueFrom} from 'rxjs';
 export class LoginComponent {
   private authService = inject(AuthService);
   private router = inject(Router);
+  private route = inject(ActivatedRoute);
+  private returnUrl: string = '/dashboard';
 
   public credentials: LoginRequest = { email: '', password: ''};
   public rememberMe = signal<boolean>(false);
@@ -27,20 +32,32 @@ export class LoginComponent {
   public errorMessage = signal<string>('')
   public isLoading = signal<boolean>(false);
 
+  ngOnInit() {
+    this.returnUrl = this.route.snapshot.queryParams['returnUrl'] || '/dashboard';
+  }
+
   public async onSubmit() {
     this.isLoading.set(true);
     this.errorMessage.set('');
     try {
-      const response = await firstValueFrom(this.authService.loginRequest(this.credentials));
-      const me = await firstValueFrom(this.authService.getId())
+      const responsePromise = firstValueFrom(this.authService.loginRequest(this.credentials)).catch(err => {console.error(err); return of(false)});
+      const mePromise = firstValueFrom(this.authService.getId()).catch(
+        err => {
+          console.error(err);
+          var id : Identity = {id:null};
+          return id
+        })
+      const [response, me] = await Promise.all([responsePromise, mePromise]);
       if(response){
         this.isLoading.set(false);
         if (this.rememberMe()) {
           localStorage.setItem('remember_user_email', this.credentials.email);
         }
-        await this.router.navigate(['/bookings']);
+        await this.router.navigateByUrl(this.returnUrl);
       }
-      localStorage.setItem('user_id', me.id);
+      if(me?.id != null){
+        localStorage.setItem('user_id', me.id);
+      }
     }
     catch (err) {
       this.isLoading.set(false);

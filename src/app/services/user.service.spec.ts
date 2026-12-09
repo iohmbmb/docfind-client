@@ -4,7 +4,7 @@ import { UserService } from './user.service';
 import {HttpTestingController, provideHttpClientTesting} from '@angular/common/http/testing';
 import {User, UserRole} from '@shared/models/user.types';
 import { Doctor } from "@shared/models/doctor.types";
-import {environment} from '../../environments/environment.development';
+import {environment} from '../../environments/environment.prod';
 import {Availability} from '@shared/models/availability';
 import {LocationPreference} from '@shared/models/location-preference';
 import {PracticeSpecialty} from '@shared/models/practice-specialty';

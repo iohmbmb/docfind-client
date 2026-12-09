@@ -2,7 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { AppointmentService } from './appointment.service';
 import {Appointments} from '../models/appointment.types';
 import {HttpTestingController, provideHttpClientTesting} from '@angular/common/http/testing';
-import {environment} from '../../environments/environment.development';
+import {environment} from '../../environments/environment.prod';
 
 describe('AppointmentService', () => {
   let service: AppointmentService;

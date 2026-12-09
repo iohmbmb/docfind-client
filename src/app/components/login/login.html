@@ -1,3 +1,4 @@
+<app-demobar></app-demobar>
 <div class="flex flex-col justify-center items-center w-full min-h-[calc(100vh-128px)] px-6 pt-16 pb-12">
   <div class="bg-amber-50 rounded-xl p-8 md:p-10 w-full max-w-md max-h-fit space-y-6">
     <div class="space-y-2">
@@ -39,6 +40,7 @@
     <button
       type="button"
       routerLink="/signup"
+      queryParamsHandling="merge"
       class="w-full bg-white text-slate-700 border border-slate-300 font-bold rounded-sm h-11 px-4 hover:border-indigo-600 hover:text-indigo-700 hover:bg-emerald-50/10 transition shadow-sm">
       Create patient account
     </button>
